@@ -1,5 +1,8 @@
+from typing import Any, Self
+
+
 class StepRangeIterator:
-    def __init__(self, start: int, stop: int, step: int):
+    def __init__(self, start: int, stop: int, step: int) -> None:
         if not isinstance(start, int):
             raise ValueError("Start must be integer")
 
@@ -17,10 +20,10 @@ class StepRangeIterator:
         self._step = step
         self._current = self._start
         
-    def __iter__(self):
+    def __iter__(self) -> Self:
         return self
 
-    def __next__(self):
+    def __next__(self) -> int:
         result = self._current
 
         if self._step > 0 and self._current < self._stop:
@@ -39,7 +42,7 @@ class StepRangeIterator:
         
     
 class StepRange:
-    def __init__(self, start: int, stop: int, step: int):
+    def __init__(self, start: int, stop: int, step: int) -> None:
         if not isinstance(start, int):
             raise ValueError("Start must be integer")
 
@@ -56,19 +59,19 @@ class StepRange:
         self._stop = stop
         self._step = step
 
-    def __iter__(self):
+    def __iter__(self) -> StepRangeIterator:
         return StepRangeIterator(self._start, self._stop, self._step)
 
-    def __len__(self):
+    def __len__(self) -> int:
         if self._step > 0:
             return max(0, (self._stop - self._start + self._step - 1) // self._step)
         
         return max(0, (self._start - self._stop - self._step - 1) // -self._step)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"StepRange({self._start}, {self._stop}, {self._step})"
 
-    def __contains__(self, item):
+    def __contains__(self, item: Any) -> bool:
         if not isinstance(item, int):
             return False
         
