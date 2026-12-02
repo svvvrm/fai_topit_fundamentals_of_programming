@@ -1,3 +1,6 @@
+from task_2 import StepRange
+
+
 def consume(iterable) -> list:
     """Собирает элементы iterable, вручную используя iter() и next()."""
 
@@ -111,6 +114,10 @@ if __name__ == "__main__":
         {
             "name": "generator",
             "iterable": range(1, 4)
+        },
+        {
+            "name": "StepRange",
+            "iterable": StepRange(1, 4, 1)
         }
     ]
 
@@ -129,6 +136,11 @@ if __name__ == "__main__":
             "name": "generator",
             "iterable_left": range(1, 4),
             "iterable_right": range(4, 100)
+        },
+        {
+            "name": "StepRange",
+            "iterable_left": StepRange(1, 4, 1),
+            "iterable_right": StepRange(1, 90, 3)
         }
     ]
 
