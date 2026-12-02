@@ -103,7 +103,7 @@ class Course:
 
     def add_student(self, student: Student) -> None:
         if student not in self._students:
-            self._students.appned(student)
+            self._students.append(student)
 
     def get_student(self, student_id: str) -> Student | None:
         for student in self._students:
