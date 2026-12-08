@@ -2,6 +2,7 @@ from typing import Any, Self
 
 
 class StepRangeIterator:
+    """Итератор для класса StepRange"""
     def __init__(self, start: int, stop: int, step: int) -> None:
         if not isinstance(start, int):
             raise ValueError("Start must be integer")
@@ -42,6 +43,7 @@ class StepRangeIterator:
         
     
 class StepRange:
+    """Арифметическая последовательность с заданным началом, концом и шагом"""
     def __init__(self, start: int, stop: int, step: int) -> None:
         if not isinstance(start, int):
             raise ValueError("Start must be integer")

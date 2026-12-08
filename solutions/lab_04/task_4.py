@@ -4,6 +4,7 @@ from typing import Iterator, Self, Any
 
 @dataclasses.dataclass(order=True)
 class Submission:
+    """Содержит информацию о попытке сдачи"""
     student_id: str = dataclasses.field(compare=False)
     laboratory_id: str = dataclasses.field(compare=False)
     attempt: int = dataclasses.field(compare=False)
@@ -11,6 +12,7 @@ class Submission:
     comment: str = dataclasses.field(default="", compare=False)
 
     def __post_init__(self):
+        """Валидация входных данных"""
         if self.student_id == "":
             raise ValueError("Student ID must be non empty string")
 
@@ -25,6 +27,7 @@ class Submission:
 
 
 class Student:
+    """Содержит информацию о студенте"""
     def __init__(self, id: str, name: str) -> None:
         self.validate_name(name)
 
@@ -34,10 +37,12 @@ class Student:
 
     @property
     def submissions(self) -> list[Submission]:
+        """Получить список сдач"""
         return self._submissions
 
     @property
     def average_score(self) -> float:
+        """Получить средний балл"""
         total = 0
         count = 0
 
@@ -48,9 +53,11 @@ class Student:
         return total / count
 
     def add_submission(self, submission: Submission) -> None:
+        """Добавить попытку сдачи"""
         self._submissions.append(submission)
 
     def best_score(self, laboratory_id: str) -> float | None:
+        """Получить максимальный балл по нужной лабораторной"""
         best = None
 
         for submission in self._submissions:
@@ -64,48 +71,59 @@ class Student:
         return best
 
     def sorted_by_attempt(self) -> list[Submission]:
+        """Получить список попыток сдач, отсортированный по номеру попытки"""
         return sorted(
             self._submissions,
             key=lambda x: x.attempt
         )
 
     def sorted_by_score(self) -> list[Submission]:
+        """Получить список попыток сдач, отсортированный по баллу"""
         return sorted(self._submissions)
 
     def __len__(self) -> int:
+        """Получить кол-во сдач"""
         return len(self._submissions)
 
     def __iter__(self) -> Iterator[Submission]:
+        """Получить итератор по попыткам сдачи"""
         return iter(self._submissions)
 
     def __str__(self) -> str:
+        """Получить текстовое представление объека студента"""
         return f"Student(id={self.id}, name={self.name}, submissions={self._submissions})"
 
     def __repr__(self) -> str:
+        """Получить представление объекта студента"""
         return f"Student(id={self.id}, name={self.name}, submissions={self._submissions})"
 
     @classmethod
     def from_full_name(cls, student_id: str, full_name: str) -> Self:
+        """Альтернативный инициализатор объекта Student"""
         name = full_name.split()[0]
 
         return cls(student_id, name)
 
     @staticmethod
     def validate_name(name: Any) -> None:
+        """Валидация имени студента"""
         if not isinstance(name, str):
             raise ValueError("name must be string")
 
 class Course:
+    """Управляет студентами и их попытками сдачи"""
     def __init__(self, students: list[Student]) -> None:
         self.validate_students(students)
 
         self._students = students.copy()
 
     def add_student(self, student: Student) -> None:
+        """Добавить студента в курс"""
         if student not in self._students:
             self._students.append(student)
 
     def get_student(self, student_id: str) -> Student | None:
+        """Получить объект студента по заданному ID"""
         for student in self._students:
             if student.id == student_id:
                 return student
@@ -118,6 +136,7 @@ class Course:
         student.add_submission(submission)
 
     def top_students(self, limit: int = 3) -> list[Student]:
+        """Получить не более limit лучших студентов"""
         result = []
         students_sorted: list[Student] = sorted(
             self._students,
@@ -137,6 +156,7 @@ class Course:
         return result
 
     def __contains__(self, student_id: str) -> bool:
+        """Проверить наличие студента в курсе"""
         for student in self._students:
             if student.id == student_id:
                 return True
@@ -144,13 +164,16 @@ class Course:
         return False
 
     def __len__(self) -> int:
+        """Получить кол-во студентов на курсе"""
         return len(self._students)
 
     def __iter__(self) -> Iterator:
+        """Получить итератор по студентам"""
         return iter(self._students)
 
     @staticmethod
     def validate_students(students: Any) -> None:
+        """Валидация списка студентов"""
         if not isinstance(students, list):
             raise ValueError("students must be list")
 

@@ -97,6 +97,7 @@ def batch(iterable: Iterable, size: int) -> Iterator[list]:
         yield current
 
 def lazy_version() -> float:
+    """Демонстрационный сценарий обработки последовательности через генераторы"""
     lines = (str(i % 30) for i in range(100_000))
 
     pipeline = moving_average(
@@ -111,6 +112,7 @@ def lazy_version() -> float:
     return sum(pipeline)
 
 def eager_version() -> float:
+    """Демонстрационный сценарий обработки последовательности через создание списков"""
     lines = [str(i % 30) for i in range(100_000)]
     numbers = [float(line) for line in lines if line != ""]
     filtered = [x for x in numbers if 10.0 <= x <= 20.0]
@@ -121,6 +123,7 @@ def eager_version() -> float:
     return sum(averages)
 
 def measure_peak(func) -> tuple[float, int]:
+    """Измрение использования памяти переданной функции"""
     tracemalloc.start()
     result = func()
     _, peak = tracemalloc.get_traced_memory()
