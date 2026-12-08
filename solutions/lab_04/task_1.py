@@ -62,7 +62,7 @@ if __name__ == "__main__":
     print(next(iterator))
 
     # raises StopIteration
-    # print(next(iterator))-
+    # print(next(iterator))
     
     used_iterator = iter([1, 2, 3])
     next(used_iterator)
@@ -100,6 +100,16 @@ if __name__ == "__main__":
         print("result: ", result)
         print()
 
+    test_list = [1, 3, 4]
+    test_list_iter = iter(test_list)
+
+    consume(test_list)
+    consume(test_list_iter)
+
+    print("used list:", consume(test_list))
+    print("used iterator:", consume(test_list_iter))
+    print()
+
 
     # practical extension
     scenarios_enumerate = [
@@ -134,8 +144,8 @@ if __name__ == "__main__":
         },
         {
             "name": "generator",
-            "iterable_left": range(1, 4),
-            "iterable_right": range(4, 100)
+            "iterable_left": (x for x in range(1, 4)),
+            "iterable_right": (x for x in range(4, 100))
         },
         {
             "name": "StepRange",
