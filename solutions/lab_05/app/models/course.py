@@ -296,11 +296,18 @@ class Course:
         ranked = [rep for rep in student_reports if rep.average_score is not None]
         ranked.sort(key=lambda x: x.average_score, reverse=True)
 
-        result: list[Student] = []
-        for report in ranked[:count]:
-            student = self.get_student(report.student_id)
-            if student is not None:
-                result.append(student)
+        if count <= 0 or not ranked:
+            return []
+
+        result: list[Student] = ranked[:count]
+        cutoff = result[-1].average_score
+
+        for report in ranked[count:]:
+            if report.average_score == cutoff:
+                result.append(report)
+            else:
+                break
+
         return result
 
     def _capture_state(self) -> tuple[list[Student], list[Laboratory], list[Submission]]:
