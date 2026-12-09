@@ -66,6 +66,7 @@ def handle_top(command: Command, course: Course) -> None:
         return
 
     for idx, student in enumerate(top_students, start=1):
-        rep = course.report_student(student.id)
+        rep = course.report_student(student.student_id)
+        name = course.get_student(student.student_id).name
         avg = f"{rep.average_score:.2f}" if rep.average_score is not None else "0.00"
-        print(f"{idx}. {student.name} ({student.id}) - средний балл: {avg}")
+        print(f"{idx}. {name} ({student.student_id}) - средний балл: {avg}")
